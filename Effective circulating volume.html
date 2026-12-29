@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Effective circulating volume</title>
+<meta name="claude:search" content="A step-by-step physiology flow chart of the feedback control of effective circulating volume. The viewer picks haemorrhage, a salt and water load, heart failure or an ACE inhibitor, then follows the route from the disturbance through the stretch sensors to ADH, sympathetic tone, renin, angiotensin II, aldosterone and renal sodium retention, or predicts what rises or falls. Live numbers, neck veins and urine change.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1719);--side:light-dark(#e4eaf3,#1a2130);--ink:light-dark(#10282f,#ecf5f7);--soft:light-dark(#4a646b,#a8c0c6);--line:light-dark(#c8d7da,#32474c);--edge:light-dark(#aebcd4,#44506e);--bad:light-dark(#bf3226,#ff8674);--badp:light-dark(#fbe3df,#45211c);--sen:light-dark(#8a5300,#f5c268);--senp:light-dark(#fcefd8,#3d2a0c);--fix:light-dark(#0b7466,#5fd6c0);--fixp:light-dark(#d8f1ec,#133c36);--out:light-dark(#1660b8,#8cc1ff);--outp:light-dark(#dde9fa,#17273d);--on:light-dark(#fff,#101517)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(19px,3vh,28px);line-height:1.05;margin:0;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+</head><body>
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,29vw,380px);height:100%}
+main{display:flex;flex-direction:column;gap:clamp(3px,.9vh,9px);padding:clamp(8px,1.8vh,18px) clamp(12px,1.6vw,26px);min-height:0}
+#lede{margin:0;font-size:13.5px;color:var(--soft)}
+#map{flex:1 1 0;min-height:0}#map svg{display:block;width:100%;height:100%}
+#ch text{font-size:15.5px;font-weight:600;text-anchor:middle}
+#ch text.sub{font-size:13px;font-weight:400}
+.n rect{fill:transparent;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4;transition:fill .6s,stroke .6s}
+.n text{fill:var(--ink);opacity:0;transition:opacity .6s,fill .6s}
+.n.on{cursor:pointer}.n.on rect{stroke-dasharray:none;fill:var(--p);stroke:var(--c)}.n.on text{opacity:1}
+.n.now rect{fill:var(--c)}.n.now text{fill:var(--on)}
+.n.off rect{fill:var(--bg);stroke:var(--soft)}.n.off text{fill:var(--soft);opacity:1}.n.off text.cut{text-decoration:line-through}
+.bad{--c:var(--bad);--p:var(--badp)}.sen{--c:var(--sen);--p:var(--senp)}.fix{--c:var(--fix);--p:var(--fixp)}.out{--c:var(--out);--p:var(--outp)}
+.e{fill:none;stroke:var(--soft);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .8s ease,opacity .25s}
+.e.on{stroke-dashoffset:0;opacity:1}
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:2px solid var(--ink)}
+.nums div{padding:5px 4px 0 0;font-size:12.5px;color:var(--soft)}
+.nums b{display:block;font-size:clamp(17px,2.9vh,26px);line-height:1.15;color:var(--ink);white-space:nowrap}
+aside{background:var(--side);display:flex;flex-direction:column;gap:clamp(5px,1.2vh,13px);padding:clamp(10px,2vh,20px) clamp(14px,1.5vw,22px);overflow-y:auto;min-height:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+aside button{min-height:clamp(36px,5.6vh,46px);border:1px solid var(--edge);border-radius:6px;background:var(--bg);padding:3px 6px;line-height:1.15;font-size:14px;transition:background-color .4s,color .4s}
+.two button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+#fig{flex:1 1 86px;min-height:86px}#fig svg{display:block;width:100%;height:100%}
+#fig text{fill:var(--ink);font-size:13.5px}
+#body{fill:light-dark(#f0cdb4,#a9785c)}
+#say{min-height:10.5em}h2{margin:0 0 4px;font-size:18px;line-height:1.2}#say p{margin:0}
+#fb{font-weight:700;margin-bottom:4px!important}
+#go,#ask button{background:var(--fix)!important;border-color:var(--fix);color:var(--on);font-weight:700;font-size:16px}
+#ask p{margin:0 0 6px;font-weight:600}
+.mode button{min-height:clamp(32px,4.8vh,40px)}.bar{height:5px;background:var(--bg);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--fix);transition:width .5s}
+@media(max-width:640px),(max-height:430px){.app{display:flex;flex-direction:column;height:auto}#map{height:340px;flex:none}#fig{height:130px;flex:none}aside button{min-height:44px}#say{min-height:9em}}
+@media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
+</style>
+<div class="app">
+<main>
+<h1>Feedback control of effective circulating volume</h1>
+<p id="lede">No sensor measures volume or sodium anywhere in the body. Volume is only ever read as stretch and pressure.</p>
+<div id="map"><svg id="ch" viewBox="0 0 1000 620" role="group" aria-label="Flow chart of effective circulating volume control"><defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--soft)"/></marker></defs><g id="es"></g><g id="ns"></g></svg></div>
+<div class="nums" id="nums"></div>
+</main>
+<aside>
+<div class="two" role="group" aria-label="Scenario" id="ty"></div>
+<div class="two mode" role="group" aria-label="Mode"><button type="button" id="ex">Explain</button><button type="button" id="pr">Predict first</button></div>
+<div id="fig"><svg viewBox="0 0 345 120" role="img" aria-labelledby="ft"><title id="ft">Neck veins and urine output</title>
+<g id="body" stroke="var(--ink)" stroke-width="2"><path d="M26 118V96Q26 64 54 62H70Q98 64 98 96V118Z"/><rect x="54" y="46" width="17" height="21" rx="6"/><circle cx="62" cy="31" r="20"/></g>
+<path id="neck" d="M68 51V66" stroke="var(--out)" stroke-linecap="round"/>
+<g><path d="M118 52h38v60a6 6 0 0 1-6 6h-26a6 6 0 0 1-6-6z" fill="none" stroke="var(--ink)" stroke-width="2"/><path id="pee" d="" fill="var(--sen)"/></g>
+<g id="cl"></g></svg></div>
+<div id="say" aria-live="polite"><p id="fb"></p><h2 id="t"></h2><p id="x"></p></div>
+<div id="ask" hidden><p id="q"></p><div class="two"><button type="button" id="up">↑ Rises</button><button type="button" id="dn">↓ Falls</button></div></div>
+<button type="button" id="go">Next</button>
+<div class="bar"><i id="pb"></i></div>
+<div class="two"><button type="button" id="bk">Back</button><button type="button" id="pl">Play all</button></div>
+</aside>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const A=135,B=375,C=610,D=845;
+// id:[x,y,type,[down line1,line2],[up line1,line2],width]
+const ND={
+ecv:[A,40,'bad',['↓ Effective circulating','volume'],['↑ Effective circulating','volume'],200],
+vr:[A,118,'bad',['↓ Venous return',''],['↑ Venous return','']],
+co:[A,196,'bad',['↓ Cardiac output',''],['↑ Cardiac output','']],
+bp:[A,274,'bad',['↓ Arterial pressure',''],['↑ Arterial pressure','']],
+rp:[A,352,'bad',['↓ Renal perfusion',''],['↑ Renal perfusion','']],
+ptc:[A,430,'bad',['↓ Peritubular capillary','hydrostatic pressure'],['↑ Peritubular capillary','hydrostatic pressure'],210],
+atr:[B,118,'sen',['↓ Atrial stretch','low-pressure sensors'],['↑ Atrial stretch','low-pressure sensors'],210],
+bar:[B,274,'sen',['↓ Baroreceptor firing','high-pressure sensors'],['↑ Baroreceptor firing','high-pressure sensors'],210],
+aff:[B,352,'sen',['↓ Afferent arteriolar','stretch'],['↑ Afferent arteriolar','stretch'],210],
+md:[B,430,'sen',['↓ Sodium at the','macula densa'],['↑ Sodium at the','macula densa'],210],
+adh:[C,118,'fix',['↑ ADH release',''],['↓ ADH release','']],
+sym:[C,274,'fix',['↑ Sympathetic tone',''],['↓ Sympathetic tone','']],
+ren:[C,352,'fix',['↑ Renin release',''],['↓ Renin release','']],
+a2:[C,430,'fix',['↑ Angiotensin II',''],['↓ Angiotensin II','']],
+ald:[C,508,'fix',['↑ Aldosterone',''],['↓ Aldosterone','']],
+h2o:[D,118,'fix',['↑ Water retention',''],['↑ Water excretion',''],190],
+comp:[D,274,'fix',['↑ Rate and peripheral','resistance'],['↓ Rate and peripheral','resistance'],190],
+na:[D,430,'fix',['↑ Sodium reabsorption',''],['↓ Sodium reabsorption',''],190],
+ecv2:[D,582,'out',['Effective circulating','volume restored'],['Effective circulating','volume brought down'],190]};
+const ED=[['ecv','vr','M135 62V96'],['vr','atr','M225 118H268'],['atr','adh','M480 118H518'],['adh','h2o','M700 118H748'],['h2o','ecv2','M940 118H965V582H942'],
+['vr','co','M135 140V174'],['co','bp','M135 218V252'],['bp','bar','M225 274H268'],['bar','sym','M480 274H518'],['sym','comp','M700 274H748'],['sym','ren','M610 296V330'],
+['bp','rp','M135 296V330'],['rp','aff','M225 352H268'],['aff','ren','M480 352H518'],['rp','ptc','M135 374V408'],['rp','md','M225 362H246V430H268'],['md','ren','M480 440H500V368H516'],
+['ptc','na','M135 452V478H800V456'],['a2','ald','M610 452V486'],['a2','na','M700 430H748'],['ald','na','M700 508H770V456'],['na','ecv2','M845 452V558'],['a2','adh','M520 424H490V118H516']];
+const N0=[100,93,4,100,100,140];
+// step: [title, text, nodes lit, numbers, question label, answer 1=rises]
+const TY=[
+{n:'Haemorrhage',s:'Volume lost',d:[
+['Blood is lost','Bleeding, vomiting, diarrhoea or burns take fluid out of the circulation. Effective circulating volume is the part of the extracellular fluid that is actually perfusing tissue, and it falls.',['ecv'],[88,88,1.5,100,100,140]],
+['Less blood comes back','With less in the system, venous return to the heart drops.',['vr'],[84,84,.5,102,104,135],'Venous return:',0],
+['The atria are less stretched','The low-pressure sensors in the atria and great veins are the first to notice. They are stretch receptors: they never measure volume, only wall tension.',['atr'],[83,82,0,105,110,128],'Atrial stretch:',0],
+['ADH is released','Less firing from the atrial receptors releases the brake on ADH, so the collecting duct holds on to water.',['adh','h2o'],[83,82,0,108,135,120],'ADH release:',1],
+['The heart has less to pump','Lower filling means a smaller stroke volume, so cardiac output and arterial pressure fall.',['co','bp'],[82,78,-.3,112,138,110],'Cardiac output:',0],
+['The arterial sensors quieten','Carotid sinus and aortic arch baroreceptors fire less. These are the high-pressure sensors.',['bar'],[82,78,-.4,118,140,100],'Baroreceptor firing:',0],
+['Sympathetic outflow rises','The medulla answers with vasoconstriction, a faster rate and harder contraction, which claws some pressure back.',['sym','comp'],[82,81,-.2,125,138,85],'Sympathetic tone:',1],
+['The kidney reads the fall three ways','Renal perfusion drops. The afferent arteriole is stretched less, and less sodium and chloride reach the macula densa. Both are sensors inside the kidney.',['rp','aff','md'],[82,81,-.3,130,136,70],'Sodium reaching the macula densa:',0],
+['The peritubular forces change','Less pressure in the capillaries around the tubule, and a higher filtration fraction leaving the blood there more concentrated, both pull reabsorbed fluid back in.',['ptc'],[82,81,-.3,133,134,58],'Peritubular capillary hydrostatic pressure:',0],
+['Renin is released','All three renal signals plus beta-1 sympathetic drive release renin. Angiotensin II follows, and with it aldosterone.',['ren','a2','ald'],[82,81,-.3,137,130,45],'Renin release:',1],
+['Sodium is reabsorbed','Angiotensin II acts on the proximal tubule, aldosterone on the collecting duct, and the peritubular forces help. Urine sodium falls to a trickle.',['na'],[83,82,-.2,137,128,40],'Urine sodium:',0],
+['Volume is restored','Sodium is held, water follows it, and ADH keeps the water as well. Over a few days volume climbs back and the whole loop quietens down.',['ecv2'],[94,90,2.6,112,110,95]]]},
+{n:'Salt and water load',s:'Volume gained',u:1,d:[
+['Salt and water are added','A litre of saline, or a very salty meal with enough to drink. Effective circulating volume rises.',['ecv'],[112,96,6,100,100,145]],
+['More blood comes back','Venous return rises and the atria fill.',['vr'],[116,98,7,98,98,155],'Venous return:',1],
+['The atria are stretched','The low-pressure sensors fire harder. They also release atrial natriuretic peptide, which is not on this chart but works in the same direction.',['atr'],[117,98,7.3,96,95,165],'Atrial stretch:',1],
+['ADH is switched off','Firing from the atria inhibits ADH, so water is let go: a large, dilute urine.',['adh','h2o'],[117,98,7.2,94,80,175],'ADH release:',0],
+['Output and pressure rise','A fuller ventricle ejects more, so cardiac output and arterial pressure both climb a little.',['co','bp'],[118,99,7.3,92,80,185],'Arterial pressure:',1],
+['The arterial sensors fire harder','Baroreceptor traffic rises.',['bar'],[118,99,7.3,90,80,195],'Baroreceptor firing:',1],
+['Sympathetic tone falls','The medulla withdraws sympathetic drive, so rate and peripheral resistance ease off.',['sym','comp'],[118,98,7.2,86,82,210],'Sympathetic tone:',0],
+['The kidney sees plenty','Renal perfusion rises, the afferent arteriole is stretched more, and more sodium reaches the macula densa.',['rp','aff','md'],[118,98,7.2,85,84,225],'Sodium reaching the macula densa:',1],
+['The peritubular forces reverse','Higher capillary pressure around the tubule pushes against reabsorption, so more of the filtered load stays in the lumen.',['ptc'],[118,98,7.2,84,86,235],'Peritubular capillary hydrostatic pressure:',1],
+['Renin is suppressed','Every signal says the same thing, so renin, angiotensin II and aldosterone all fall away.',['ren','a2','ald'],[118,98,7.2,83,90,243],'Renin release:',0],
+['Sodium is excreted','Reabsorption falls and the rise in arterial pressure adds pressure natriuresis on top. Urine sodium runs well above intake.',['na'],[116,97,6.8,84,92,243],'Urine sodium:',1],
+['Volume comes back down','The excess is gone within a day or so. The same loop runs in both directions: it is one controller, not two.',['ecv2'],[102,94,4.4,97,98,150]]]},
+{n:'Heart failure',s:'Volume high, perfusion low',off:['atr'],dir:{atr:'u'},out:'bad',oute:['Volume keeps rising, yet','the arteries stay empty'],d:[
+['The pump fails','The ventricle cannot move the blood it is given. Total volume is normal, but the amount doing useful work, the effective circulating volume, falls.',['ecv'],[100,78,9,105,105,120]],
+['Output and pressure fall','Forward output is low and arterial pressure drops, even though the heart is full.',['co','bp'],[100,74,10.5,115,110,90],'Cardiac output:',0],
+['The arterial sensors quieten','The high-pressure receptors report underfilling, exactly as they would after a bleed.',['bar'],[100,73,11,120,115,75],'Baroreceptor firing:',0],
+['Sympathetic outflow rises','Vasoconstriction and tachycardia, which also make the failing ventricle work harder.',['sym','comp'],[100,75,11,125,118,60],'Sympathetic tone:',1],
+['The kidney reads underfilling','Renal perfusion is low, the afferent arteriole is slack, and little sodium reaches the macula densa. The kidney cannot tell this from a haemorrhage.',['rp','aff','md'],[101,75,11,130,120,50],'Renin release:',1],
+['The peritubular forces favour reabsorption','The same tubular forces as in a bleed, for the same reason.',['ptc'],[101,75,11,133,122,45]],
+['The full hormonal response','Renin, angiotensin II and aldosterone all rise, and stay up for months rather than days.',['ren','a2','ald'],[102,74,11.2,136,124,38],'Aldosterone:',1],
+['Sodium is held','Urine sodium falls to a trickle while the body is already overfilled.',['na'],[104,75,11.5,136,126,35],'Urine sodium:',0],
+['The atria are stretched, and ignored','Atrial pressure is high, so the low-pressure sensors should be calling for water to be let go. In chronic failure they are reset and blunted, and angiotensin II drives ADH directly, so the arterial signal wins.',['atr','adh','h2o'],[108,77,12.5,134,126,40],'ADH release:',1],
+['Volume rises without helping','Filling pressures climb and fluid is forced out into the lungs and the legs. The loop is working exactly as designed, on a signal that cannot be fixed by holding salt.',['ecv2'],[118,81,15,118,112,65]]]},
+{n:'On an ACE inhibitor',s:'Bleeding with the chain cut',off:['a2','ald'],out:'bad',oute:['Volume only partly','comes back'],d:[
+['Blood is lost','The same bleed as before, in a patient taking ramipril.',['ecv'],[88,86,1.5,100,100,140]],
+['Less blood comes back','Venous return falls.',['vr'],[84,82,.5,100,104,138]],
+['The atria are less stretched','The low-pressure sensors fire less. This arm of the response is untouched by the drug.',['atr'],[83,80,0,100,112,132],'Atrial stretch:',0],
+['ADH is released','Water retention still works, and it works hard.',['adh','h2o'],[83,80,0,100,140,125],'ADH release:',1],
+['Output and pressure fall','Cardiac output drops and pressure falls further than it did without the drug.',['co','bp'],[82,76,-.4,100,145,118],'Arterial pressure:',0],
+['The arterial sensors quieten','Baroreceptor firing falls.',['bar'],[82,75,-.5,100,148,110]],
+['Sympathetic outflow rises','This arm is intact too, so vasoconstriction and tachycardia still appear.',['sym','comp'],[82,78,-.3,100,146,95],'Sympathetic tone:',1],
+['The kidney reads the fall','Renal perfusion, afferent stretch and macula densa delivery all signal as usual.',['rp','aff','md'],[82,78,-.4,100,146,85]],
+['The peritubular forces change','Tubular reabsorption still rises a little from the physical forces alone.',['ptc'],[82,78,-.4,100,148,78]],
+['Renin pours out, and stops there','Renin rises higher than ever, because angiotensin II is no longer there to switch it off. But without the converting enzyme there is no angiotensin II and no aldosterone, and the efferent arteriole cannot be tightened to protect filtration.',['ren','a2','ald'],[82,77,-.4,100,150,70],'Angiotensin II:',0],
+['Sodium retention is weak','Only the physical forces are left, so urine sodium stays higher than it should in a bleeding patient.',['na'],[82,77,-.4,100,150,64],'Urine sodium:',1],
+['A partial recovery','Water is retained faster than salt, so volume comes back slowly and plasma sodium drifts down. This is why these drugs are held in acute illness, and why filtration can fail when a patient on one becomes dry.',['ecv2'],[88,83,1,100,130,95]]]}];
+let k=0,predict=0,i=0,score=[0,0],tried={},timer=0,cur=[...N0],run=0,box=[0,0,1000,620],camRun=0;
+const steps=()=>[['Normal volume','Intake and output are matched: 140 millimoles of sodium in, 140 out. Choose a disturbance, then press Next to walk the loop.',[],N0],...TY[k].d];
+const at=(id,S=steps())=>S.findIndex(s=>s[2].includes(id));
+const dirOf=q=>{const T=TY[k];return (T.dir&&T.dir[q])||(T.u?'u':'d')};
+$('ty').innerHTML=TY.map((t,j)=>`<button type="button" id="y${j}">${t.n}</button>`).join('');
+$('es').innerHTML=ED.map((e,j)=>`<path class="e" id="e${j}" pathLength="1" d="${e[2]}"/>`).join('');
+$('ns').innerHTML=Object.entries(ND).map(([q,n])=>{const w=n[5]||180;return`<g class="n ${n[2]}" id="n-${q}"><rect x="${n[0]-w/2}" y="${n[1]-22}" width="${w}" height="44" rx="6"/><text class="cut" id="l1-${q}" x="${n[0]}" y="${n[1]-3}"></text><text id="l2-${q}" x="${n[0]}" y="${n[1]+14}"></text></g>`}).join('');
+const arrow=(a,b)=>{const r=a/b-1;return Math.abs(r)<.02?'↔':r>0?'↑':'↓'};
+function nums(v){cur=v;
+ $('nums').innerHTML=[['Volume',v[0],100,0,'% of normal'],['Mean pressure',v[1],93,0,'mmHg'],['Atrial pressure',v[2],4,1,'mmHg'],['Angiotensin II',v[3],100,0,'%'],['ADH',v[4],100,0,'%'],['Urine sodium',v[5],140,0,'mmol/day']].map(a=>`<div>${a[0]}<b>${arrow(a[1],a[2])} ${a[1].toFixed(a[3])}</b>${a[4]}</div>`).join('');
+ $('neck').setAttribute('stroke-width',Math.min(8,Math.max(.8,v[2]*.55+1)));
+ const ur=Math.min(3.4,Math.max(.35,1.5*Math.exp(-.009*(v[4]-100)))),h=Math.max(4,56*ur/3.4);
+ $('pee').setAttribute('d',`M119 ${117-h}h36v${h-5}a6 6 0 0 1-6 5h-24a6 6 0 0 1-6-5z`);
+ $('pee').setAttribute('fill-opacity',(.35+.5*Math.min(1,180/Math.max(40,v[5]))).toFixed(2));
+ const t=(a,b,c,d)=>v[2]<2?a:v[2]<8?b:v[2]<12?c:d;
+ $('cl').innerHTML=[['Neck veins',t('flat','normal','full','distended')],['Urine',ur<.8?'small, concentrated':ur>2.2?'large, dilute':'normal'],['Urine sodium',v[5]<60?'very low':v[5]<110?'low':v[5]>180?'high':'normal'],['Thirst',v[3]>125?'intense':v[3]>110?'raised':'normal']].map((r,j)=>`<text x="168" y="${18+j*25}">${r[0]}: <tspan font-weight="700">${r[1]}</tspan></text>`).join('')}
+function tween(ms,f){let t0=0;const go=n=>{t0=t0||n;const p=Math.min(1,(n-t0)/ms);if(f(p*p*(3-2*p))!==false&&p<1)requestAnimationFrame(go)};if(calm)f(1);else requestAnimationFrame(go)}
+function camera(jump){
+ const W=$('map').clientWidth,HH=$('map').clientHeight,S=steps(),s=S[i];if(!W||!HH)return;
+ let to=[0,0,1000,620];
+ if(Math.min(W/1000,HH/620)<.72&&i>0&&s[2].length){const z=.92,w=Math.min(1000,W/z),h=Math.min(620,HH/z),xs=s[2].map(q=>ND[q][0]),ys=s[2].map(q=>ND[q][1]);
+  const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;to=[Math.max(0,Math.min(1000-w,cx-w/2)),Math.max(0,Math.min(620-h,cy-h/2)),w,h]}
+ const from=[...box],id=++camRun,set=()=>$('ch').setAttribute('viewBox',box.map(v=>v.toFixed(1)).join(' '));
+ if(jump){box=to;return set()}
+ tween(900,e=>{if(id!==camRun)return false;box=from.map((a,q)=>a+(to[q]-a)*e);set()})}
+function show(jump){
+ const S=steps(),s=S[i],T=TY[k],lit={},dead=T.off||[];
+ for(const q in ND){const p=at(q,S),g=$('n-'+q),blk=dead.includes(q),y=p>=0&&p<=i;
+  const tx=q==='ecv2'&&T.oute?T.oute:ND[q][dirOf(q)==='u'?4:3];
+  $('l1-'+q).textContent=tx[0];$('l2-'+q).textContent=tx[1];
+  $('l2-'+q).setAttribute('class',ND[q][2]==='sen'?'sub':'');
+  g.setAttribute('class','n '+(q==='ecv2'&&T.out?T.out:ND[q][2]));
+  lit[q]=y&&!blk;g.classList.toggle('on',lit[q]);g.classList.toggle('off',blk&&y);g.classList.toggle('now',p===i);
+  if(y){g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',tx[0]+' '+tx[1]+': go to this step');g.removeAttribute('aria-hidden')}
+  else{['tabindex','role','aria-label'].forEach(a=>g.removeAttribute(a));g.setAttribute('aria-hidden','true')}}
+ ED.forEach((e,j)=>{const y=lit[e[0]]&&lit[e[1]];$('e'+j).classList.toggle('on',y);if(y)$('e'+j).setAttribute('marker-end','url(#m)');else $('e'+j).removeAttribute('marker-end')});
+ $('t').textContent=s[0];$('x').textContent=s[1];
+ if(!calm&&!jump)[$('t'),$('x')].forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:600}));
+ const n=S[i+1],asks=predict&&n&&n[4];$('ask').hidden=!asks;$('go').hidden=!!asks;if(asks)$('q').textContent='What happens next? '+n[4];
+ $('go').textContent=i===0?'Start':n?'Next':'Start again';$('pb').style.width=i/(S.length-1)*100+'%';
+ [['ex',!predict],['pr',predict],...TY.map((_,j)=>['y'+j,j===k])].forEach(([b,v])=>$(b).setAttribute('aria-pressed',!!v));
+ $('pl').textContent=timer?'Pause':'Play all';
+ const id=++run,f=[...cur];if(jump)nums(s[3]);else tween(900,e=>{if(id!==run)return false;nums(f.map((a,q)=>a+(s[3][q]-a)*e))});
+ camera(jump)}
+const halt=()=>{clearTimeout(timer);timer=0};
+function move(j,note=''){i=Math.max(0,Math.min(steps().length-1,j));$('fb').textContent=note;show()}
+function next(){const end=i===steps().length-1;if(end){score=[0,0];tried={}}move(end?0:i+1)}
+$('go').onclick=()=>{halt();next()};$('bk').onclick=()=>{halt();move(i-1)};
+[['up',1],['dn',0]].forEach(([b,a])=>$(b).onclick=()=>{const right=steps()[i+1][5]===a,key=k+'-'+(i+1);if(!tried[key]){tried[key]=1;score[1]++;if(right)score[0]++}
+ move(i+1,`${right?'Correct.':'Not this time: it '+(a?'falls':'rises')+'.'} Score ${score[0]} of ${score[1]}`);($('ask').hidden?$('go'):$('up')).focus({preventScroll:true})});
+$('ex').onclick=()=>{predict=0;$('fb').textContent='';show()};$('pr').onclick=()=>{halt();predict=1;show()};
+TY.forEach((_,j)=>$('y'+j).onclick=()=>{halt();k=j;move(i?1:0)});
+$('pl').onclick=()=>{if(timer){halt();return show()}predict=0;if(i===steps().length-1)i=0;const go=()=>{if(i>=steps().length-1){halt();return show()}timer=setTimeout(go,6500);move(i+1)};go()};
+for(const q in ND){const g=$('n-'+q),f=()=>{const p=at(q);if(p>=0&&p<=i){halt();move(p)}};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&!$('go').hidden&&i<steps().length-1){halt();next()}if(e.key==='ArrowLeft'){halt();move(i-1)}});
+const start=d=>{if(d){k=TY[d.k]?d.k:0;predict=d.predict?1:0;i=Math.max(0,Math.min(steps().length-1,d.i|0));if(Array.isArray(d.score))score=d.score;tried=d.tried||{}}show(true)};
+start();const hot=window.claude?.hot;hot?.snapshot?.(()=>({k,predict,i,score,tried}));if(hot?.ready)hot.ready(start);else if(hot?.data)start(hot.data);
+const ro=new ResizeObserver(()=>camera(true));ro.observe($('map'));
+}
+</script>
+</body></html>
